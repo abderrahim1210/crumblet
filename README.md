@@ -14,7 +14,7 @@
 Works with React, Vue or plain JavaScript.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/abderrahim1210/crumblet/src/logos/demo.gif" alt="crumblet demo" width="600" />
+  <img src="./logos/crumblet-demo.gif" alt="crumblet demo" width="600" />
 </p>
 
 ## Features
