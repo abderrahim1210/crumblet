@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crumblet – tiny toasts with hold-to-confirm</title>
+<meta name="description" content="Zero-dependency toast notifications for any website.">
+<link rel="icon" href="crumblet-icon.svg">
+<style>
+:root{--bg:#f6f7fd;--card:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--v:#7571ff}
+.dark{--bg:#0b0f1a;--card:#111827;--fg:#f3f4f6;--muted:#9ca3af;--line:#374151}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;line-height:1.5}
+main{max-width:680px;margin:auto;padding:48px 20px;text-align:center}
+img{width:96px}
+h1{font-size:clamp(2rem,7vw,3rem);margin:12px 0 4px}
+p{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0}
+button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{border-color:var(--v)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;overflow-x:auto}
+a{color:var(--v)}
+</style>
+</head>
+<body>
+<main>
+  <img src="crumblet-icon.svg" alt="">
+  <h1>crumblet</h1>
+  <p>Tiny toast notifications, with a hold-to-confirm type for messages that matter.</p>
+  <div class="row">
+    <button data-kind="success">Success</button>
+    <button data-kind="error">Error</button>
+    <button data-kind="info">Info</button>
+    <button data-kind="warning">Warning</button>
+    <button data-kind="vital">Vital</button>
+    <button id="theme">Toggle theme</button>
+  </div>
+  <pre><code id="code">npm install crumblet</code></pre>
+  <p><a href="https://github.com/abderrahim1210/crumblet">GitHub</a> · <a href="https://www.npmjs.com/package/crumblet">npm</a></p>
+</main>
+<script type="module">
+  import { crumblet } from 'https://cdn.jsdelivr.net/npm/crumblet@0.1.0/dist/crumblet.js';
+  const messages = { success: 'Post published', error: 'Upload failed', info: 'New message',
+    warning: 'Your session ends soon', vital: 'Your password was changed' };
+  document.querySelectorAll('[data-kind]').forEach((button) => {
+    button.onclick = () => {
+      const kind = button.dataset.kind;
+      document.getElementById('code').textContent = `crumblet.${kind}('${messages[kind]}');`;
+      crumblet[kind](messages[kind]);
+    };
+  });
+  document.getElementById('theme').onclick = () => document.documentElement.classList.toggle('dark');
+</script>
+</body>
+</html>

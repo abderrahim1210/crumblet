@@ -1,6 +1,24 @@
-# crumblet
+<p align="center">
+  <img src="./logos/crumblet-logo.svg" alt="crumblet" width="360" />
+</p>
 
-Tiny toast notifications with a **hold-to-confirm** type for messages that must not be missed. Zero dependencies. Works with React, Vue or plain JavaScript.
+<p align="center">
+  <b>Tiny toast notifications with hold-to-confirm. Zero dependencies.</b>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/npm/v/crumblet?color=7571ff" alt="npm version" />
+  <img src="https://img.shields.io/npm/l/crumblet?color=7571ff" alt="license" />
+</p>
+
+Works with React, Vue or plain JavaScript.
+
+## Features
+
+- Five types: `success`, `error`, `info`, `warning` and `vital`
+- `vital` messages stay until the user presses and holds to confirm
+- Animated SVG icons, dark mode and right-to-left support
+- Timers pause on hover
 
 ## Install
 
