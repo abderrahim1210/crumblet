@@ -1,0 +1,35 @@
+{
+  "name": "crumblet",
+  "version": "0.1.0",
+  "description": "Tiny toast notifications with hold-to-confirm, zero dependencies",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsup src/crumblet.ts --format esm --dts --clean",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "toast",
+    "notification",
+    "snackbar"
+  ],
+  "author": "Abderrahim Khali Ali",
+  "license": "MIT",
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/crumblet.d.ts",
+      "import": "./dist/crumblet.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abderrahim1210/crumblet.git"
+  }
+}
