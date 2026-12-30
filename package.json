@@ -1,6 +1,6 @@
 {
   "name": "crumblet",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Tiny toast notifications with hold-to-confirm, zero dependencies",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
